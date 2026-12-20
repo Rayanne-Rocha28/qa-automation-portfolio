@@ -6,6 +6,7 @@ Portfólio de automação de testes de Maria Rayanne Rocha Silva, engenheira de 
 
 ## Stack
 - Cypress + JavaScript (E2E web: login, carrinho, checkout, ordenação e acessibilidade com axe-core; Page Objects + fixtures)
+- Playwright + JavaScript (E2E + API, Page Objects, relatório HTML)
 - Robot Framework (cenários legíveis/BDD)
 - Testes de API (coleção Postman/Newman: contrato/schema, filtro, POST 201, DELETE e caso negativo 404)
 - GitHub Actions (CI a cada push/PR: Cypress + API, com relatório Mochawesome e screenshots como artefato)
@@ -45,3 +46,10 @@ Test automation portfolio by Maria Rayanne Rocha Silva, software/QA engineer wit
 - **CI** — GitHub Actions on every push/PR (Cypress + API), publishing a Mochawesome HTML report and failure screenshots as artifacts.
 
 Run: `npm install && npm test` (E2E + API). Demo sites/APIs only; no client data.
+
+## Playwright
+```bash
+npm install
+npx playwright install chromium
+npm run test:playwright
+```
