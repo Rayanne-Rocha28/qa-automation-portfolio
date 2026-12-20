@@ -1,0 +1,24 @@
+{
+  "name": "qa-automation-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio QA Rayanne Rocha - Cypress, Robot Framework and API contract tests",
+  "scripts": {
+    "test:e2e": "cypress run",
+    "test:open": "cypress open",
+    "test:api": "newman run api/jsonplaceholder.postman_collection.json",
+    "test": "npm run test:e2e && npm run test:api"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.2",
+    "cypress": "^13.0.0",
+    "cypress-axe": "^1.5.0",
+    "cypress-mochawesome-reporter": "^3.8.2",
+    "newman": "^6.0.0",
+    "@badeball/cypress-cucumber-preprocessor": "^20.0.0",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.0"
+  },
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": "cypress/e2e/bdd/*.steps.js"
+  }
+}
