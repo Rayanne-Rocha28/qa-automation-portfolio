@@ -1,0 +1,113 @@
+{
+  "info": {
+    "name": "JSONPlaceholder API - Portfolio QA Rayanne Rocha",
+    "description": "Contract, schema and negative API tests against a public demo API. No client data.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET user by id - contract",
+      "request": {
+        "method": "GET",
+        "url": "https://jsonplaceholder.typicode.com/users/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('contract: id/name/email types', () => { const j = pm.response.json(); pm.expect(j.id).to.be.a('number'); pm.expect(j.name).to.be.a('string').and.not.empty; pm.expect(j.email).to.match(/@/); pm.expect(j.address.city).to.be.a('string'); });",
+              "pm.test('responds fast', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET posts by user - filter",
+      "request": {
+        "method": "GET",
+        "url": "https://jsonplaceholder.typicode.com/posts?userId=1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('all posts belong to user 1', () => { const j = pm.response.json(); pm.expect(j).to.be.an('array').that.is.not.empty; j.forEach(p => pm.expect(p.userId).to.eql(1)); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST create post - 201",
+      "request": {
+        "method": "POST",
+        "url": "https://jsonplaceholder.typicode.com/posts",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"QA portfolio\", \"body\": \"contract test\", \"userId\": 1}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 201', () => pm.response.to.have.status(201));",
+              "pm.test('echoes payload with new id', () => { const j = pm.response.json(); pm.expect(j.title).to.eql('QA portfolio'); pm.expect(j.id).to.be.a('number'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET missing post - negative 404",
+      "request": {
+        "method": "GET",
+        "url": "https://jsonplaceholder.typicode.com/posts/999999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 404 for unknown id', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE post - 200",
+      "request": {
+        "method": "DELETE",
+        "url": "https://jsonplaceholder.typicode.com/posts/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
