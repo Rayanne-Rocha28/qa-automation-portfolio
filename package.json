@@ -6,9 +6,11 @@
   "scripts": {
     "test:e2e": "cypress run",
     "test:open": "cypress open",
-    "test:api": "newman run api/jsonplaceholder.postman_collection.json",
+    "test:api": "newman run api/jsonplaceholder.postman_collection.json && newman run api/financeiro-simulacao.postman_collection.json",
     "test": "npm run test:e2e && npm run test:api",
-    "test:playwright": "playwright test"
+    "test:playwright": "playwright test",
+    "test:projetos": "cypress run --spec \"cypress/e2e/projetos/**/*.cy.js,cypress/e2e/bdd/projetos-checkout.feature\"",
+    "test:api:financeiro": "newman run api/financeiro-simulacao.postman_collection.json"
   },
   "devDependencies": {
     "axe-core": "^4.10.2",

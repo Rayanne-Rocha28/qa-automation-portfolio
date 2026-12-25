@@ -1,0 +1,5 @@
+{
+  "valido": { "name": "Cliente Demo", "email": "cliente@exemplo.com", "password": "Senha123" },
+  "senhaComEspecial": { "name": "Cliente Demo", "email": "cliente@exemplo.com", "password": "Senha@123" },
+  "emailInvalido": { "name": "Cliente Demo", "email": "cliente@", "password": "Senha123" }
+}

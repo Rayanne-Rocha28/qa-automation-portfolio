@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "name": "Produto demo A", "price": 29.99, "quantity": 1 },
+    { "name": "Produto demo B", "price": 9.99, "quantity": 2 }
+  ],
+  "cartaoValido": { "cardNumber": "4111 1111 1111 1111", "holder": "Cliente Demo", "installments": 3 },
+  "cartaoInvalido": { "cardNumber": "123", "holder": "Cliente Demo" }
+}

@@ -53,3 +53,23 @@ npm install
 npx playwright install chromium
 npm run test:playwright
 ```
+
+## Projetos do LinkedIn → simulações de automação
+
+Automações **simuladas** inspiradas nos projetos/fluxos do LinkedIn de Rayanne
+(varejo/e-commerce, checkout e pagamentos cartão/PIX/boleto/híbrido, financeiro/APIs,
+cadastro e regras de negócio, regressão/release), sem código ou dados de clientes:
+alvos públicos demo (SauceDemo, JSONPlaceholder) e regras locais genéricas.
+
+- `cypress/e2e/projetos/` — e-commerce/checkout/pagamentos, varejo/catálogo/carrinho,
+  financeiro/API, cadastro (regra da senha) e smoke/regressão de release
+- `cypress/support/domain/` — regras genéricas simuladas (pagamento, cadastro, financeiro)
+- `cypress/e2e/bdd/projetos-checkout.feature` — checkout em BDD/Gherkin
+- `robot/tests/projetos_ecommerce.robot` — catálogo/carrinho e checkout em Robot
+- `api/financeiro-simulacao.postman_collection.json` — API financeira simulada (Newman)
+- `docs/projetos-linkedin-simulacoes.md` — mapeamento projeto → simulação, real × simulação
+
+```bash
+npm run test:projetos
+npm run test:api:financeiro
+```
