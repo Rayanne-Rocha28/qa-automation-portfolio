@@ -31,14 +31,13 @@ describe('Projeto simulado: cadastro e regra da senha', () => {
       doc.body.innerHTML = `
         <h1>Cadastro demo</h1>
         <label>Senha <input id="senha" type="password"></label>
-        <button id="cadastrar">Cadastrar</button><p id="erro"></p>
-        <script>
-          document.getElementById('cadastrar').onclick = () => {
-            const v = document.getElementById('senha').value;
-            document.getElementById('erro').textContent =
-              /[^A-Za-z0-9]/.test(v) ? 'Senha não permite caracteres especiais' : 'Cadastro válido';
-          };
-        <\/script>`;
+        <button id="cadastrar">Cadastrar</button><p id="erro"></p>`;
+      // Script inserido via innerHTML não executa; anexa o handler diretamente.
+      doc.getElementById('cadastrar').onclick = () => {
+        const v = doc.getElementById('senha').value;
+        doc.getElementById('erro').textContent =
+          /[^A-Za-z0-9]/.test(v) ? 'Senha não permite caracteres especiais' : 'Cadastro válido';
+      };
     });
     cy.get('#senha').type('Senha@123');
     cy.get('#cadastrar').click();
